@@ -1,100 +1,146 @@
-# Rick & Morty Character Browser
+# eduCase - React Native Assignment
 
-A simple React Native app to browse characters from the Rick & Morty universe.
+> A Rick & Morty Character Browser built as a take-home assignment demonstrating proficiency in React Native, TypeScript, and modern mobile development practices.
 
-Built this as a learning project to practice React Native, Redux Toolkit, and TypeScript.
+---
 
-## Screenshots
+## 📱 App Screenshots
 
 <p align="center">
-  <img src="screenshots/home-dark.png" width="200" alt="Home Dark Mode"/>
-  <img src="screenshots/home-light.png" width="200" alt="Home Light Mode"/>
-  <img src="screenshots/detail.png" width="200" alt="Character Detail"/>
-  <img src="screenshots/search.png" width="200" alt="Search"/>
-  <img src="screenshots/favorites.png" width="200" alt="Favorites"/>
+  <img src="screenshots/homeDark.png" width="180" alt="Home Dark"/>
+  <img src="screenshots/lightHome.png" width="180" alt="Home Light"/>
+  <img src="screenshots/search.png" width="180" alt="Search"/>
+  <img src="screenshots/fav.png" width="180" alt="Favorites"/>
 </p>
 
-## Features
+---
 
-- Browse all Rick & Morty characters
-- Search by name
-- Add characters to favorites (saved locally)
-- Dark/Light mode toggle
-- Infinite scroll
-- Pull to refresh
-- Works offline (caches data)
+## ✅ Assignment Requirements Completed
 
-## Tech Stack
+| Requirement | Status | Implementation |
+|-------------|--------|----------------|
+| Fetch & display characters | ✅ | Rick & Morty API integration |
+| Pagination / Infinite scroll | ✅ | FlatList with onEndReached |
+| Search functionality | ✅ | Debounced search with API |
+| Favorites (local storage) | ✅ | AsyncStorage persistence |
+| Character detail view | ✅ | Dedicated detail screen |
+| Clean architecture | ✅ | Redux Toolkit + TypeScript |
+| Dark/Light theme | ✅ | Theme toggle with persistence |
+| Offline support | ✅ | Character caching |
 
-- React Native 0.73
-- TypeScript
-- Redux Toolkit
-- React Navigation
-- AsyncStorage
+---
 
-## Getting Started
+## 🛠 Tech Stack
 
-### Prerequisites
+| Technology | Purpose |
+|------------|---------|
+| React Native 0.73 | Cross-platform framework |
+| TypeScript | Type safety |
+| Redux Toolkit | State management |
+| React Navigation | Navigation |
+| AsyncStorage | Local persistence |
 
-You'll need:
-- Node.js 18+
-- Android Studio or Xcode
-- React Native CLI
+---
 
-### Installation
-
-```bash
-# clone and cd into the project
-git clone <repo-url>
-cd eduCase
-
-# install deps
-npm install
-
-# ios only
-cd ios && pod install && cd ..
-
-# run it
-npm run android
-# or
-npm run ios
-```
-
-## Project Structure
+## 📂 Project Structure
 
 ```
 src/
-├── components/     # UI components (CharacterCard)
-├── screens/        # App screens (Home, Detail, Favorites)
-├── store/          # Redux store and slices
-├── services/       # API and storage
-├── hooks/          # Custom hooks
-├── constants/      # Colors, API config
-├── navigation/     # Navigation setup
-└── types/          # TypeScript types
+├── components/        # Reusable UI components
+│   └── CharacterCard.tsx
+├── screens/           # App screens
+│   ├── HomeScreen.tsx
+│   ├── DetailScreen.tsx
+│   └── FavoritesScreen.tsx
+├── store/             # Redux store
+│   └── slices/
+│       ├── charactersSlice.ts
+│       ├── searchSlice.ts
+│       ├── favoritesSlice.ts
+│       └── themeSlice.ts
+├── services/          # API & storage
+│   ├── api.ts
+│   └── storage.ts
+├── hooks/             # Custom hooks
+│   ├── useTheme.ts
+│   ├── useDebounce.ts
+│   └── usePersistence.ts
+├── constants/         # Config & theme colors
+├── navigation/        # Navigation setup
+└── types/             # TypeScript definitions
 ```
 
-## What I Learned
+---
 
-- Setting up Redux Toolkit with TypeScript
-- Implementing infinite scroll with FlatList
-- Persisting data with AsyncStorage
-- Theme switching (light/dark mode)
-- Debouncing search input
-- React Navigation with typed routes
+## 🚀 How to Run
 
-## TODO
+```bash
+# Clone the repository
+git clone https://github.com/shivaji02/eduCase.git
+cd eduCase
 
-- [ ] Add filter by status
-- [ ] Episode details screen
-- [ ] Better error handling
-- [ ] Unit tests
-- [ ] Custom app icon
+# Install dependencies
+npm install
 
-## API
+# For iOS
+cd ios && pod install && cd ..
 
-Uses the free [Rick & Morty API](https://rickandmortyapi.com/)
+# Run on Android
+npm run android
 
-## License
+# Run on iOS
+npm run ios
+```
 
-MIT
+---
+
+## 🎯 Key Features Implemented
+
+### 1. Character Browsing
+- Grid layout with character cards
+- Shows name, status, species, and location
+- Visual status indicator (Alive/Dead/Unknown)
+
+### 2. Search
+- Real-time search with 400ms debounce
+- Searches by character name
+- Clear button to reset
+
+### 3. Favorites
+- Add/remove characters from favorites
+- Persisted to local storage
+- Dedicated favorites screen
+- Badge showing favorite count
+
+### 4. Theme Support
+- Dark and Light mode
+- Toggle button in header
+- Theme preference saved locally
+
+### 5. Performance
+- Memoized components
+- Optimized FlatList
+- Cached API responses
+
+---
+
+## 📡 API
+
+Uses the public [Rick & Morty API](https://rickandmortyapi.com/api)
+
+**Endpoints used:**
+- `GET /character` - List characters
+- `GET /character?name=` - Search
+- `GET /character/{id}` - Single character
+
+---
+
+## 👤 Author
+
+**Shivaji**
+
+---
+
+## 📄 License
+
+This project was created as an assignment submission.
