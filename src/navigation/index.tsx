@@ -5,25 +5,27 @@ import {HomeScreen} from '../screens/HomeScreen';
 import {DetailScreen} from '../screens/DetailScreen';
 import {FavoritesScreen} from '../screens/FavoritesScreen';
 import {RootStackParamList} from '../types';
-import {COLORS} from '../constants';
+import {useTheme} from '../hooks';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const Navigation: React.FC = () => {
+  const {colors} = useTheme();
+
   return (
     <NavigationContainer>
       <Stack.Navigator
         initialRouteName="Home"
         screenOptions={{
           headerStyle: {
-            backgroundColor: COLORS.primary,
+            backgroundColor: colors.primary,
           },
-          headerTintColor: COLORS.text,
+          headerTintColor: colors.text,
           headerTitleStyle: {
             fontWeight: '600',
           },
           contentStyle: {
-            backgroundColor: COLORS.background,
+            backgroundColor: colors.background,
           },
           animation: 'slide_from_right',
         }}>
@@ -53,4 +55,3 @@ export const Navigation: React.FC = () => {
     </NavigationContainer>
   );
 };
-

@@ -2,6 +2,7 @@ import {useEffect, useState, useRef} from 'react';
 import {useAppDispatch, useAppSelector} from '../store';
 import {setFavorites} from '../store/slices/favoritesSlice';
 import {setCachedCharacters} from '../store/slices/charactersSlice';
+import {setThemeMode, ThemeMode} from '../store/slices/themeSlice';
 import {storageService} from '../services/storage';
 
 /**
@@ -13,6 +14,7 @@ export const usePersistence = () => {
   const dispatch = useAppDispatch();
   const favorites = useAppSelector(state => state.favorites.items);
   const characters = useAppSelector(state => state.characters.items);
+  const themeMode = useAppSelector(state => state.theme.mode);
   const [isRehydrated, setIsRehydrated] = useState(false);
   const isInitialMount = useRef(true);
 
@@ -20,6 +22,12 @@ export const usePersistence = () => {
   useEffect(() => {
     const loadPersistedData = async () => {
       try {
+        // Load theme preference
+        const savedTheme = await storageService.loadTheme();
+        if (savedTheme) {
+          dispatch(setThemeMode(savedTheme as ThemeMode));
+        }
+
         // Load favorites
         const savedFavorites = await storageService.loadFavorites();
         if (savedFavorites.length > 0) {
@@ -58,6 +66,23 @@ export const usePersistence = () => {
     saveFavorites();
   }, [favorites]);
 
+  // Save theme when it changes
+  useEffect(() => {
+    if (isInitialMount.current) {
+      return;
+    }
+
+    const saveTheme = async () => {
+      try {
+        await storageService.saveTheme(themeMode);
+      } catch (error) {
+        console.error('Error saving theme:', error);
+      }
+    };
+
+    saveTheme();
+  }, [themeMode]);
+
   // Cache characters for offline access
   useEffect(() => {
     if (isInitialMount.current) {
@@ -82,4 +107,3 @@ export const usePersistence = () => {
 
   return {isRehydrated};
 };
-

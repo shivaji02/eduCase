@@ -55,6 +55,29 @@ class StorageService {
   }
 
   /**
+   * Save theme preference
+   */
+  async saveTheme(mode: string): Promise<void> {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEYS.THEME_MODE, mode);
+    } catch (error) {
+      console.error('Error saving theme:', error);
+    }
+  }
+
+  /**
+   * Load theme preference
+   */
+  async loadTheme(): Promise<string | null> {
+    try {
+      return await AsyncStorage.getItem(STORAGE_KEYS.THEME_MODE);
+    } catch (error) {
+      console.error('Error loading theme:', error);
+      return null;
+    }
+  }
+
+  /**
    * Save last viewed character ID
    */
   async saveLastViewed(characterId: number): Promise<void> {
@@ -93,4 +116,3 @@ class StorageService {
 }
 
 export const storageService = new StorageService();
-

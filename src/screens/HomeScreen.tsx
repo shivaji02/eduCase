@@ -1,4 +1,4 @@
-import React, {useEffect, useCallback, useState} from 'react';
+import React, {useEffect, useCallback, useState, useMemo} from 'react';
 import {
   View,
   Text,
@@ -16,15 +16,16 @@ import {useAppDispatch, useAppSelector} from '../store';
 import {fetchCharacters, refreshCharacters} from '../store/slices/charactersSlice';
 import {searchCharacters, setSearchQuery, clearSearch} from '../store/slices/searchSlice';
 import {CharacterCard} from '../components/CharacterCard';
-import {useDebounce} from '../hooks/useDebounce';
+import {useDebounce, useTheme} from '../hooks';
 import {Character, RootStackParamList} from '../types';
-import {COLORS} from '../constants';
+import {STATUS_COLORS} from '../constants';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
 
 export const HomeScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
+  const {colors, isDark, toggle} = useTheme();
 
   // Redux state
   const {
@@ -63,6 +64,9 @@ export const HomeScreen: React.FC = () => {
     (id: number) => favorites.some(fav => fav.id === id),
     [favorites],
   );
+
+  // Dynamic styles based on theme
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   // Initial fetch
   useEffect(() => {
@@ -158,7 +162,7 @@ export const HomeScreen: React.FC = () => {
     ) {
       return (
         <View style={styles.footerLoader}>
-          <ActivityIndicator size="small" color={COLORS.highlight} />
+          <ActivityIndicator size="small" color={colors.highlight} />
         </View>
       );
     }
@@ -170,7 +174,7 @@ export const HomeScreen: React.FC = () => {
     if (isLoading) {
       return (
         <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color={COLORS.highlight} />
+          <ActivityIndicator size="large" color={colors.highlight} />
           <Text style={styles.loadingText}>Loading characters...</Text>
         </View>
       );
@@ -202,7 +206,7 @@ export const HomeScreen: React.FC = () => {
           <TextInput
             style={styles.searchInput}
             placeholder="Search characters..."
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             value={localQuery}
             onChangeText={setLocalQuery}
             returnKeyType="search"
@@ -217,6 +221,15 @@ export const HomeScreen: React.FC = () => {
             </TouchableOpacity>
           )}
         </View>
+        
+        {/* Theme Toggle */}
+        <TouchableOpacity
+          style={styles.themeButton}
+          onPress={toggle}>
+          <Text style={styles.themeIcon}>{isDark ? '☀️' : '🌙'}</Text>
+        </TouchableOpacity>
+        
+        {/* Favorites Button */}
         <TouchableOpacity
           style={styles.favoritesButton}
           onPress={handleFavoritesPress}>
@@ -246,8 +259,8 @@ export const HomeScreen: React.FC = () => {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={COLORS.highlight}
-            colors={[COLORS.highlight]}
+            tintColor={colors.highlight}
+            colors={[colors.highlight]}
           />
         }
         removeClippedSubviews={true}
@@ -259,110 +272,121 @@ export const HomeScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: COLORS.primary,
-    alignItems: 'center',
-    gap: 12,
-  },
-  searchInputContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.secondary,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    height: 44,
-  },
-  searchIcon: {
-    fontSize: 16,
-    marginRight: 8,
-  },
-  searchInput: {
-    flex: 1,
-    color: COLORS.text,
-    fontSize: 16,
-    height: '100%',
-  },
-  clearButton: {
-    padding: 4,
-  },
-  clearButtonText: {
-    color: COLORS.textSecondary,
-    fontSize: 16,
-  },
-  favoritesButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: COLORS.highlight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  favoritesIcon: {
-    color: '#fff',
-    fontSize: 20,
-  },
-  badge: {
-    position: 'absolute',
-    top: -4,
-    right: -4,
-    backgroundColor: COLORS.success,
-    borderRadius: 10,
-    minWidth: 20,
-    height: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 4,
-  },
-  badgeText: {
-    color: '#000',
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  listContent: {
-    padding: 16,
-    paddingBottom: 32,
-  },
-  row: {
-    justifyContent: 'space-between',
-  },
-  centerContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingTop: 100,
-  },
-  loadingText: {
-    color: COLORS.textSecondary,
-    marginTop: 12,
-    fontSize: 16,
-  },
-  emptyIcon: {
-    fontSize: 48,
-    marginBottom: 16,
-  },
-  emptyTitle: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: COLORS.text,
-    marginBottom: 8,
-  },
-  emptySubtitle: {
-    fontSize: 14,
-    color: COLORS.textSecondary,
-  },
-  footerLoader: {
-    paddingVertical: 20,
-    alignItems: 'center',
-  },
-});
-
+const createStyles = (colors: any) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    searchContainer: {
+      flexDirection: 'row',
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      backgroundColor: colors.primary,
+      alignItems: 'center',
+      gap: 10,
+    },
+    searchInputContainer: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.secondary,
+      borderRadius: 12,
+      paddingHorizontal: 12,
+      height: 44,
+    },
+    searchIcon: {
+      fontSize: 16,
+      marginRight: 8,
+    },
+    searchInput: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 16,
+      height: '100%',
+    },
+    clearButton: {
+      padding: 4,
+    },
+    clearButtonText: {
+      color: colors.textSecondary,
+      fontSize: 16,
+    },
+    themeButton: {
+      width: 44,
+      height: 44,
+      borderRadius: 12,
+      backgroundColor: colors.secondary,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    themeIcon: {
+      fontSize: 20,
+    },
+    favoritesButton: {
+      width: 44,
+      height: 44,
+      borderRadius: 12,
+      backgroundColor: colors.highlight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      position: 'relative',
+    },
+    favoritesIcon: {
+      color: '#fff',
+      fontSize: 20,
+    },
+    badge: {
+      position: 'absolute',
+      top: -4,
+      right: -4,
+      backgroundColor: colors.success,
+      borderRadius: 10,
+      minWidth: 20,
+      height: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 4,
+    },
+    badgeText: {
+      color: '#000',
+      fontSize: 11,
+      fontWeight: '700',
+    },
+    listContent: {
+      padding: 16,
+      paddingBottom: 32,
+    },
+    row: {
+      justifyContent: 'space-between',
+    },
+    centerContainer: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingTop: 100,
+    },
+    loadingText: {
+      color: colors.textSecondary,
+      marginTop: 12,
+      fontSize: 16,
+    },
+    emptyIcon: {
+      fontSize: 48,
+      marginBottom: 16,
+    },
+    emptyTitle: {
+      fontSize: 20,
+      fontWeight: '600',
+      color: colors.text,
+      marginBottom: 8,
+    },
+    emptySubtitle: {
+      fontSize: 14,
+      color: colors.textSecondary,
+    },
+    footerLoader: {
+      paddingVertical: 20,
+      alignItems: 'center',
+    },
+  });

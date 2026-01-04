@@ -1,4 +1,4 @@
-import React, {useCallback} from 'react';
+import React, {useCallback, useMemo} from 'react';
 import {
   View,
   Text,
@@ -11,8 +11,9 @@ import {
 import {useRoute, RouteProp} from '@react-navigation/native';
 import {useAppDispatch, useAppSelector} from '../store';
 import {toggleFavorite} from '../store/slices/favoritesSlice';
+import {useTheme} from '../hooks';
 import {RootStackParamList} from '../types';
-import {COLORS, STATUS_COLORS} from '../constants';
+import {STATUS_COLORS} from '../constants';
 
 type DetailRouteProp = RouteProp<RootStackParamList, 'Detail'>;
 
@@ -22,9 +23,12 @@ export const DetailScreen: React.FC = () => {
   const route = useRoute<DetailRouteProp>();
   const {character} = route.params;
   const dispatch = useAppDispatch();
+  const {colors} = useTheme();
 
   const favorites = useAppSelector(state => state.favorites.items);
   const isFavorite = favorites.some(fav => fav.id === character.id);
+
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   const handleToggleFavorite = useCallback(() => {
     dispatch(toggleFavorite(character));
@@ -132,155 +136,154 @@ export const DetailScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  contentContainer: {
-    paddingBottom: 40,
-  },
-  imageContainer: {
-    position: 'relative',
-    width: width,
-    height: width * 0.85,
-  },
-  image: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: COLORS.secondary,
-  },
-  imageOverlay: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 100,
-    backgroundColor: 'transparent',
-    // Gradient effect using multiple Views would be better with LinearGradient
-  },
-  statusBadge: {
-    position: 'absolute',
-    top: 16,
-    right: 16,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    borderRadius: 20,
-  },
-  statusText: {
-    color: '#fff',
-    fontSize: 13,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  nameContainer: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 16,
-  },
-  name: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: COLORS.text,
-    marginBottom: 4,
-  },
-  species: {
-    fontSize: 16,
-    color: COLORS.textSecondary,
-    fontWeight: '500',
-  },
-  favoriteButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginHorizontal: 20,
-    marginBottom: 24,
-    paddingVertical: 14,
-    borderRadius: 12,
-    backgroundColor: COLORS.card,
-    borderWidth: 2,
-    borderColor: COLORS.border,
-    gap: 8,
-  },
-  favoriteButtonActive: {
-    backgroundColor: COLORS.highlight,
-    borderColor: COLORS.highlight,
-  },
-  favoriteIcon: {
-    fontSize: 22,
-    color: COLORS.text,
-  },
-  favoriteText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.text,
-  },
-  infoCard: {
-    marginHorizontal: 20,
-    marginBottom: 16,
-    backgroundColor: COLORS.card,
-    borderRadius: 16,
-    padding: 20,
-  },
-  sectionTitle: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: COLORS.highlight,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 16,
-  },
-  infoRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-  },
-  infoLabel: {
-    fontSize: 15,
-    color: COLORS.textSecondary,
-  },
-  infoValue: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: COLORS.text,
-  },
-  locationContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  locationIcon: {
-    fontSize: 24,
-  },
-  locationName: {
-    fontSize: 16,
-    color: COLORS.text,
-    fontWeight: '500',
-    flex: 1,
-  },
-  episodesContainer: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: 6,
-  },
-  episodeCount: {
-    fontSize: 36,
-    fontWeight: '700',
-    color: COLORS.highlight,
-  },
-  episodeLabel: {
-    fontSize: 16,
-    color: COLORS.textSecondary,
-  },
-  createdDate: {
-    textAlign: 'center',
-    color: COLORS.textSecondary,
-    fontSize: 12,
-    marginTop: 8,
-  },
-});
-
+const createStyles = (colors: any) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    contentContainer: {
+      paddingBottom: 40,
+    },
+    imageContainer: {
+      position: 'relative',
+      width: width,
+      height: width * 0.85,
+    },
+    image: {
+      width: '100%',
+      height: '100%',
+      backgroundColor: colors.secondary,
+    },
+    imageOverlay: {
+      position: 'absolute',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      height: 100,
+      backgroundColor: 'transparent',
+    },
+    statusBadge: {
+      position: 'absolute',
+      top: 16,
+      right: 16,
+      paddingHorizontal: 14,
+      paddingVertical: 6,
+      borderRadius: 20,
+    },
+    statusText: {
+      color: '#fff',
+      fontSize: 13,
+      fontWeight: '700',
+      textTransform: 'uppercase',
+      letterSpacing: 0.5,
+    },
+    nameContainer: {
+      paddingHorizontal: 20,
+      paddingTop: 20,
+      paddingBottom: 16,
+    },
+    name: {
+      fontSize: 28,
+      fontWeight: '700',
+      color: colors.text,
+      marginBottom: 4,
+    },
+    species: {
+      fontSize: 16,
+      color: colors.textSecondary,
+      fontWeight: '500',
+    },
+    favoriteButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginHorizontal: 20,
+      marginBottom: 24,
+      paddingVertical: 14,
+      borderRadius: 12,
+      backgroundColor: colors.card,
+      borderWidth: 2,
+      borderColor: colors.border,
+      gap: 8,
+    },
+    favoriteButtonActive: {
+      backgroundColor: colors.highlight,
+      borderColor: colors.highlight,
+    },
+    favoriteIcon: {
+      fontSize: 22,
+      color: colors.text,
+    },
+    favoriteText: {
+      fontSize: 16,
+      fontWeight: '600',
+      color: colors.text,
+    },
+    infoCard: {
+      marginHorizontal: 20,
+      marginBottom: 16,
+      backgroundColor: colors.card,
+      borderRadius: 16,
+      padding: 20,
+    },
+    sectionTitle: {
+      fontSize: 13,
+      fontWeight: '700',
+      color: colors.highlight,
+      textTransform: 'uppercase',
+      letterSpacing: 1,
+      marginBottom: 16,
+    },
+    infoRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      paddingVertical: 10,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+    },
+    infoLabel: {
+      fontSize: 15,
+      color: colors.textSecondary,
+    },
+    infoValue: {
+      fontSize: 15,
+      fontWeight: '600',
+      color: colors.text,
+    },
+    locationContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+    },
+    locationIcon: {
+      fontSize: 24,
+    },
+    locationName: {
+      fontSize: 16,
+      color: colors.text,
+      fontWeight: '500',
+      flex: 1,
+    },
+    episodesContainer: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      gap: 6,
+    },
+    episodeCount: {
+      fontSize: 36,
+      fontWeight: '700',
+      color: colors.highlight,
+    },
+    episodeLabel: {
+      fontSize: 16,
+      color: colors.textSecondary,
+    },
+    createdDate: {
+      textAlign: 'center',
+      color: colors.textSecondary,
+      fontSize: 12,
+      marginTop: 8,
+    },
+  });

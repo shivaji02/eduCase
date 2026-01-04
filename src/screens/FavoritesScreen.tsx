@@ -1,4 +1,4 @@
-import React, {useCallback} from 'react';
+import React, {useCallback, useMemo} from 'react';
 import {
   View,
   Text,
@@ -12,8 +12,8 @@ import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {useAppDispatch, useAppSelector} from '../store';
 import {clearFavorites} from '../store/slices/favoritesSlice';
 import {CharacterCard} from '../components/CharacterCard';
+import {useTheme} from '../hooks';
 import {Character, RootStackParamList} from '../types';
-import {COLORS} from '../constants';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Favorites'>;
 
@@ -21,6 +21,9 @@ export const FavoritesScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
   const favorites = useAppSelector(state => state.favorites.items);
+  const {colors} = useTheme();
+
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   // Handle character press
   const handleCharacterPress = useCallback(
@@ -115,74 +118,74 @@ export const FavoritesScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  listContent: {
-    padding: 16,
-    paddingBottom: 32,
-  },
-  emptyListContent: {
-    flex: 1,
-  },
-  row: {
-    justifyContent: 'space-between',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-    paddingHorizontal: 4,
-  },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.text,
-  },
-  clearButton: {
-    fontSize: 14,
-    color: COLORS.highlight,
-    fontWeight: '600',
-  },
-  emptyContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 40,
-  },
-  emptyIcon: {
-    fontSize: 72,
-    color: COLORS.textSecondary,
-    opacity: 0.5,
-    marginBottom: 20,
-  },
-  emptyTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: COLORS.text,
-    marginBottom: 12,
-    textAlign: 'center',
-  },
-  emptySubtitle: {
-    fontSize: 16,
-    color: COLORS.textSecondary,
-    textAlign: 'center',
-    lineHeight: 24,
-    marginBottom: 32,
-  },
-  browseButton: {
-    backgroundColor: COLORS.highlight,
-    paddingHorizontal: 28,
-    paddingVertical: 14,
-    borderRadius: 12,
-  },
-  browseButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-});
-
+const createStyles = (colors: any) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    listContent: {
+      padding: 16,
+      paddingBottom: 32,
+    },
+    emptyListContent: {
+      flex: 1,
+    },
+    row: {
+      justifyContent: 'space-between',
+    },
+    header: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 16,
+      paddingHorizontal: 4,
+    },
+    headerTitle: {
+      fontSize: 16,
+      fontWeight: '600',
+      color: colors.text,
+    },
+    clearButton: {
+      fontSize: 14,
+      color: colors.highlight,
+      fontWeight: '600',
+    },
+    emptyContainer: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 40,
+    },
+    emptyIcon: {
+      fontSize: 72,
+      color: colors.textSecondary,
+      opacity: 0.5,
+      marginBottom: 20,
+    },
+    emptyTitle: {
+      fontSize: 24,
+      fontWeight: '700',
+      color: colors.text,
+      marginBottom: 12,
+      textAlign: 'center',
+    },
+    emptySubtitle: {
+      fontSize: 16,
+      color: colors.textSecondary,
+      textAlign: 'center',
+      lineHeight: 24,
+      marginBottom: 32,
+    },
+    browseButton: {
+      backgroundColor: colors.highlight,
+      paddingHorizontal: 28,
+      paddingVertical: 14,
+      borderRadius: 12,
+    },
+    browseButtonText: {
+      color: '#fff',
+      fontSize: 16,
+      fontWeight: '600',
+    },
+  });

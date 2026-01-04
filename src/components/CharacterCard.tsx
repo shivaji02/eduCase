@@ -1,4 +1,4 @@
-import React, {memo, useCallback} from 'react';
+import React, {memo, useCallback, useMemo} from 'react';
 import {
   View,
   Text,
@@ -8,7 +8,8 @@ import {
   Dimensions,
 } from 'react-native';
 import {Character} from '../types';
-import {COLORS, STATUS_COLORS} from '../constants';
+import {STATUS_COLORS} from '../constants';
+import {useTheme} from '../hooks';
 
 interface CharacterCardProps {
   character: Character;
@@ -24,6 +25,9 @@ const CharacterCardComponent: React.FC<CharacterCardProps> = ({
   onPress,
   isFavorite = false,
 }) => {
+  const {colors} = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   const handlePress = useCallback(() => {
     onPress(character);
   }, [character, onPress]);
@@ -68,69 +72,69 @@ const CharacterCardComponent: React.FC<CharacterCardProps> = ({
 // Memoize to prevent unnecessary re-renders in FlatList
 export const CharacterCard = memo(CharacterCardComponent);
 
-const styles = StyleSheet.create({
-  container: {
-    width: CARD_WIDTH,
-    backgroundColor: COLORS.card,
-    borderRadius: 12,
-    marginBottom: 16,
-    overflow: 'hidden',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-  },
-  imageContainer: {
-    position: 'relative',
-  },
-  image: {
-    width: '100%',
-    height: CARD_WIDTH,
-    backgroundColor: COLORS.secondary,
-  },
-  favoriteIndicator: {
-    position: 'absolute',
-    top: 8,
-    right: 8,
-    backgroundColor: COLORS.highlight,
-    borderRadius: 12,
-    width: 24,
-    height: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  favoriteIcon: {
-    color: '#fff',
-    fontSize: 14,
-  },
-  content: {
-    padding: 12,
-  },
-  name: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.text,
-    marginBottom: 4,
-  },
-  statusRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  statusDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    marginRight: 6,
-  },
-  status: {
-    fontSize: 12,
-    color: COLORS.textSecondary,
-  },
-  location: {
-    fontSize: 11,
-    color: COLORS.textSecondary,
-  },
-});
-
+const createStyles = (colors: any) =>
+  StyleSheet.create({
+    container: {
+      width: CARD_WIDTH,
+      backgroundColor: colors.card,
+      borderRadius: 12,
+      marginBottom: 16,
+      overflow: 'hidden',
+      elevation: 3,
+      shadowColor: '#000',
+      shadowOffset: {width: 0, height: 2},
+      shadowOpacity: 0.15,
+      shadowRadius: 4,
+    },
+    imageContainer: {
+      position: 'relative',
+    },
+    image: {
+      width: '100%',
+      height: CARD_WIDTH,
+      backgroundColor: colors.secondary,
+    },
+    favoriteIndicator: {
+      position: 'absolute',
+      top: 8,
+      right: 8,
+      backgroundColor: colors.highlight,
+      borderRadius: 12,
+      width: 24,
+      height: 24,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    favoriteIcon: {
+      color: '#fff',
+      fontSize: 14,
+    },
+    content: {
+      padding: 12,
+    },
+    name: {
+      fontSize: 14,
+      fontWeight: '600',
+      color: colors.text,
+      marginBottom: 4,
+    },
+    statusRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 4,
+    },
+    statusDot: {
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+      marginRight: 6,
+    },
+    status: {
+      fontSize: 12,
+      color: colors.textSecondary,
+    },
+    location: {
+      fontSize: 11,
+      color: colors.textSecondary,
+    },
+  });
